@@ -7,16 +7,16 @@ L'OOP (Object-Oriented Programming) è un paradigma di programmazione che organi
 ## 1. Classe vs. Oggetto (Istanza)
 * **Classe:** È lo *stampo*, il progetto o la ricetta. Definisce la struttura generale, ma non occupa memoria come dato concreto.
 * **Oggetto (Istanza):** È l'esemplare concreto creato a partire dalla classe. Da una sola classe puoi creare infiniti oggetti diversi.
-* **Esempio:** `Carta` è la classe; il **7 di Cuori** e l'**Asso di Picche** sono due oggetti distinti.
+* **Esempio:** `Carta` è la classe; il **7 di Cuori** e l'**Asso di Picche** sono due oggetti distinti. `Mazzo` è la classe; il **mazzo con 52 carte** è un oggetto.
 
 ## 2. Attributi (Lo Stato)
 * Sono le **variabili interne** all'oggetto che ne descrivono le caratteristiche ("cosa *ha*" o "com'*è*").
 * Ogni oggetto conserva i propri valori in modo indipendente dagli altri.
-* **Esempio:** `seme = "cuori"`, `valore = "7"`.
+* **Esempio:** una `Carta` carta può avere gli attributi `seme = "cuori"`, `valore = 7`. il `Mazzo` potrebbe avere l'attributo `carte_rimanenti`.
 
 ## 3. Metodi (Il Comportamento)
 * Sono le **funzioni definite dentro la classe** che descrivono le azioni che l'oggetto può compiere o subire ("cosa *sa fare*").
-* **Esempio:** `mischia()`, `pesca()`, `calcola_punteggio()`.
+* **Esempio:** il `Mazzo` potrebbe avere i metodi `mischia()`, `pesca()`.
 
 ## 4. Costruttore (`__init__`) e `self`
 * **`__init__`:** È il metodo speciale eseguito automaticamente nel momento in cui crei un nuovo oggetto, utilizzato per impostare i suoi attributi iniziali.
@@ -28,7 +28,7 @@ class Carta:
         self.seme = seme              # Attributo
         self.valore = valore          # Attributo
 
-    def descrivi(self):               # Metodo
+    def __repr__(self):               #  Metodo speciale che definisce la rappresentazione testuale ufficiale
         return f"{self.valore} di {self.seme}"
 
 # Creazione di due oggetti (istanze)
@@ -48,7 +48,7 @@ c2 = Carta("picche", "asso")
 ## 7. Ereditarietà e polomorfismo (Avanzati)
 
 * **Ereditarietà:** Creare una classe figlia che eredita attributi e metodi da una classe madre (es. creare una classe `Banco` che eredita da `Player`, aggiungendo la regola automatica *"pesca finché hai meno di 17"*).
-* **Polimorfismo:** Oggetti diversi che rispondono allo stesso comando in modo diverso (es. `player.gioca_turno()` chiede input all'utente, mentre `banco.gioca_turno()` decide in automatico).
+* **Polimorfismo:** Oggetti diversi che rispondono allo stesso comando in modo diverso (es. `player.gioca_turno()` chiede  all'utente se vuole pescare o fermarsi, mentre `banco.gioca_turno()` decide in automatico).
 ---
 
 ## Tabella di riepilogo rapido
