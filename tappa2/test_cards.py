@@ -13,5 +13,7 @@ if __name__ == "__main__":
     deck= Deck()
 
     print(f"Drawn Card: {deck.draw()}")
+
+    deck.shuffle()
     print(f"Drawn Card: {deck.draw()}")
     print(f"Drawn Card: {deck.draw()}")
