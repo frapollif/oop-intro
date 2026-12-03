@@ -15,7 +15,7 @@ elif ( # Check if the card rank or suit has changed
     st.session_state.card.rank != card_rank
     or st.session_state.card.suit != card_suit
 ):
-    st.session_state.card = Card(card_rank, card_suit, face_up=False)
+    st.session_state.card = Card(card_rank, card_suit, face_up=st.session_state.card.face_up)
 
 # Retrieve the card from session state
 card = st.session_state.card
